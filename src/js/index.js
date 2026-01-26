@@ -1,4 +1,4 @@
-import {fetchGithubUser} from './githubApi.js';
+import {fetchGithubUser, fetchGithubUserRepos} from './githubApi.js';
 import {renderProfile} from './profileView.js';
 
 
@@ -18,7 +18,8 @@ btnSearch.addEventListener('click', async () => {
         try {
             // Aqui você pode adicionar a lógica para usar o valor do input
             const userData = await fetchGithubUser(userName);
-            renderProfile(userData, profileResults);
+            const userRepos = await fetchGithubUserRepos(userName);
+            renderProfile(userData, userRepos, profileResults);
             
         } catch (error) {
             console.error('Erro ao buscar perfil do usuário: ', error);
