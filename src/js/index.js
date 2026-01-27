@@ -6,7 +6,7 @@ const inputSearch = document.getElementById('input-search');   // ->Seleciona o 
 const btnSearch = document.getElementById('btn-search');  // -> Seleciona o botão de busca pelo ID
 const profileResults = document.querySelector('.profile-results'); // -> Seleciona a div onde os resultados do perfil serão exibidos
 
-btnSearch.addEventListener('click', async () => {
+async function getUserProfile() {
     const userName = inputSearch.value; // -> Obtém o valor do input de busca do usuário
     if (!userName) {
         alert('Por favor, digite um nome de usuário do GitHub.');
@@ -26,5 +26,12 @@ btnSearch.addEventListener('click', async () => {
             alert('Usuario não encontrado. Por favor, verifique o nome de usuário e tente novamente.');
             profileResults.innerHTML = '';
         }
+}
+
+btnSearch.addEventListener('click', getUserProfile);
+
+inputSearch.addEventListener('keyup', (event) =>{
+    if (event.key === 'Enter') {
+        getUserProfile();
     }
-);
+});
