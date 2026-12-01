@@ -1,6 +1,6 @@
 # Visualizador-perfil-github
 
-Projeto de um simples visualizador de perfis do GitHub, construído com HTML, CSS  e JavaScript, como parte de um projeto guiado do curso DevQuest 2.0.
+Projeto de um visualizador de perfis do GitHub, construído com HTML, CSS  e JavaScript, como parte de um projeto guiado do curso DevQuest 2.0.
 
 ## 📖 Sobre
 
